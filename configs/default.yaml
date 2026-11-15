@@ -1,0 +1,27 @@
+"""
+Конфигурация по умолчанию.
+"""
+embed_dim: 1024
+n_archetypes: 12
+future_len: 8
+
+training:
+  epochs: 20
+  lr: 1.0e-4
+  weight_decay: 0.05
+  lambda_lci: 0.1
+  lambda_phi: 0.05
+  lambda_hier: 0.05
+  grad_clip: 1.0
+
+model:
+  cycle_head_layers: 2
+  predictor_layers: 4
+  nhead: 8
+
+graph:
+  path: "graph/archetypes.yaml"
+
+inference:
+  lci_drop_threshold: 0.25
+  min_transition_gap: 4
