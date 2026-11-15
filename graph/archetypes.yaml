@@ -1,0 +1,111 @@
+# Граф архетипов (12 узлов) — основа для планировщика
+archetypes:
+  - id: 1
+    name: "simple_loop"
+    sphere: "svs"
+    alpha_range: [0.05, 0.25]
+    resonance_hz: [1.0, 2.0]
+    expected_lci: 0.85
+  - id: 2
+    name: "symmetric_figure8"
+    sphere: "svs"
+    alpha_range: [0.10, 0.40]
+    resonance_hz: [0.8, 1.5]
+    expected_lci: 0.78
+  - id: 3
+    name: "asymmetric_figure8"
+    sphere: "transition_svs_bvs"
+    alpha_range: [0.30, 0.70]
+    resonance_hz: [0.5, 1.2]
+    expected_lci: 0.62
+  - id: 4
+    name: "ascending_spiral"
+    sphere: "bvs"
+    alpha_range: [0.20, 0.50]
+    resonance_hz: [0.3, 0.8]
+    expected_lci: 0.60
+  - id: 5
+    name: "camouflage_threat"
+    sphere: "any"
+    alpha_range: [0.40, 0.80]
+    resonance_hz: [0.5, 3.0]
+    expected_lci: 0.40
+  - id: 6
+    name: "window_transition"
+    sphere: "mvs_to_svs"
+    alpha_range: [0.60, 0.90]
+    resonance_hz: [2.0, 6.0]
+    expected_lci: 0.35
+  - id: 7
+    name: "resonance_sync"
+    sphere: "all"
+    alpha_range: [0.00, 0.20]
+    resonance_hz: [1.0, 1.0]
+    expected_lci: 0.92
+  - id: 8
+    name: "micro_loop_5cm"
+    sphere: "mvs"
+    alpha_range: [0.05, 0.30]
+    resonance_hz: [3.0, 8.0]
+    expected_lci: 0.80
+  - id: 9
+    name: "macro_loop_1.5m"
+    sphere: "bvs"
+    alpha_range: [0.10, 0.40]
+    resonance_hz: [0.2, 0.6]
+    expected_lci: 0.70
+  - id: 10
+    name: "tool_chs"
+    sphere: "chs"
+    alpha_range: [0.20, 0.60]
+    resonance_hz: [0.5, 2.0]
+    expected_lci: 0.65
+  - id: 11
+    name: "broken_loop"
+    sphere: "transition"
+    alpha_range: [0.70, 1.00]
+    resonance_hz: [0.1, 1.0]
+    expected_lci: 0.25
+  - id: 12
+    name: "nested_hierarchical"
+    sphere: "mvs_in_bvs"
+    alpha_range: [0.15, 0.45]
+    resonance_hz: [1.0, 4.0]
+    expected_lci: 0.72
+
+transitions:
+  - from: 8
+    to: 1
+    min_alpha: 0.15
+    cost: 0.25
+    description: "микропетля -> обычная петля"
+  - from: 1
+    to: 3
+    min_alpha: 0.30
+    cost: 0.40
+    description: "петля -> асимметричная восьмёрка"
+  - from: 3
+    to: 9
+    min_alpha: 0.40
+    cost: 0.55
+    description: "асимметрия -> макропетля"
+  - from: 2
+    to: 11
+    min_alpha: 0.65
+    cost: 0.70
+    description: "восьмёрка -> разрыв"
+  - from: 11
+    to: 1
+    min_alpha: 0.20
+    cost: 0.50
+    description: "возврат из разрыва в петлю"
+  - from: 1
+    to: 10
+    min_alpha: 0.25
+    cost: 0.35
+    description: "петля -> инструментальная ЧВС"
+  - from: 7
+    to: 1
+    min_alpha: 0.05
+    cost: 0.15
+    description: "резонанс -> простая петля"
